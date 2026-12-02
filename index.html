@@ -2,20 +2,34 @@
 <html lang="en">
 
 <head>
-  <!-- Google Tag Manager -->
-  <script>(function (w, d, s, l, i) {
-      w[l] = w[l] || []; w[l].push({
-        'gtm.start':
-          new Date().getTime(), event: 'gtm.js'
-      }); var f = d.getElementsByTagName(s)[0],
-        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
-        'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
-    })(window, document, 'script', 'dataLayer', 'GTM-M9968TWX');</script>
+  <!-- Google Tag Manager (Deferred for Core Web Vitals) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    (function () {
+      var loaded = false;
+      function loadGTM() {
+        if (loaded) return;
+        loaded = true;
+        window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = document.getElementsByTagName('script')[0];
+        var j = document.createElement('script');
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-M9968TWX';
+        f.parentNode.insertBefore(j, f);
+      }
+      ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) {
+        window.addEventListener(ev, loadGTM, { once: true, passive: true });
+      });
+      window.addEventListener('load', function () {
+        setTimeout(loadGTM, 6000);
+      }, { once: true });
+    })();
+  </script>
   <!-- End Google Tag Manager -->
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Digital Marketing Agency In Chennai | We Turn Attention Into Growth - Acurvion Marketing</title>
+  <title>Acurvion Marketing | Digital Marketing Agency in Chennai</title>
 
   <!-- Primary SEO Meta Tags -->
   <meta name="description"
@@ -33,14 +47,14 @@
   <meta property="og:title" content="Acurvion Marketing | We Turn Attention Into Growth">
   <meta property="og:description"
     content="Your Growth. Our Strategy. Endless Possibilities. Digital marketing, branding, creative content, SEO, PPC, website development, and AI automation.">
-  <meta property="og:image" content="assets/acurvion-logo.png">
+  <meta property="og:image" content="https://acurvionmarketing.vercel.app/assets/acurvion-logo.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Acurvion Marketing | We Turn Attention Into Growth">
   <meta name="twitter:description"
     content="Trusted Digital Solutions for Ambitious Businesses. Attract the right audience, generate quality leads, and scale online.">
-  <meta name="twitter:image" content="assets/acurvion-logo.png">
+  <meta name="twitter:image" content="https://acurvionmarketing.vercel.app/assets/acurvion-logo.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/acurvion-logo.png">
@@ -49,12 +63,11 @@
   <!-- Google Fonts: Sora (Headings) & Inter (Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=optional"></noscript>
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="styles.css?v=3.0">
+  <link rel="stylesheet" href="styles.css?v=4.0">
 
   <!-- Structured Data: Organization, ProfessionalService, WebSite & FAQPage JSON-LD -->
   <script type="application/ld+json">
@@ -187,7 +200,7 @@
     <div class="container home-header-inner">
 
       <a href="https://acurvionmarketing.vercel.app/" class="home-logo" aria-label="Acurvion Marketing">
-        <img src="assets/acurvion-logo.png" alt="Acurvion Marketing Logo" class="home-logo-img" width="160" height="48">
+        <img src="assets/acurvion-logo.webp" alt="Acurvion Marketing Logo" class="home-logo-img" width="160" height="48" fetchpriority="high">
       </a>
 
       <!-- Navigation Links -->
@@ -388,9 +401,9 @@
         <div class="home-hero-content">
           <span class="home-eyebrow">ACURVION MARKETING • DIGITAL GROWTH SOLUTIONS</span>
           <h1>We Turn Attention Into Growth.</h1>
-          <h3 style="font-size: clamp(1.25rem, 2.2vw, 1.65rem); font-weight: 600; color: #79a6ff; margin: 12px 0 20px;">
+          <p style="font-size: clamp(1.25rem, 2.2vw, 1.65rem); font-weight: 600; color: #79a6ff; margin: 12px 0 20px;">
             Your Growth. Our Strategy. Endless Possibilities.
-          </h3>
+          </p>
           <p class="home-hero-lead">
             We help businesses build powerful digital identities, attract the right audience, generate quality leads, and grow their online presence through strategic digital marketing solutions.
           </p>
@@ -454,10 +467,10 @@
 
             <div class="home-chart-preview">
               <div class="home-chart-media">
-                <img src="assets/hero-data-stream.jpg" alt="Acurvion Data Stream Growth Engine" class="home-chart-img" width="48" height="48" loading="lazy">
+                <img src="assets/hero-data-stream.webp" alt="Acurvion Data Stream Growth Engine" class="home-chart-img" width="48" height="48" loading="lazy">
               </div>
               <div class="home-chart-text">
-                <h5>We Turn Attention Into Growth</h5>
+                <p class="home-chart-title">We Turn Attention Into Growth</p>
                 <p>Branding, Content, SEO, PPC, Web &amp; Automation</p>
               </div>
               <button type="button" class="home-btn home-btn-primary" style="padding: 8px 16px; font-size: 0.8rem;"
@@ -693,7 +706,7 @@
 
         <!-- Filter Tabs for 9 Services -->
         <div class="home-service-tabs-scroll">
-          <div class="home-service-tabs" role="tablist" aria-label="Services Category Filters">
+          <div class="home-service-tabs" role="group" aria-label="Services Category Filters">
             <button type="button" class="home-service-tab active" data-filter="all">All Nine Services</button>
             <button type="button" class="home-service-tab" data-filter="smm">Social Media</button>
             <button type="button" class="home-service-tab" data-filter="leadgen">Lead Generation</button>
@@ -1331,7 +1344,7 @@
           <p>Everything you need to know about working with Acurvion Marketing to grow your business.</p>
 
           <div class="home-faq-contact-card">
-            <h4>Have a Specific Question?</h4>
+            <h3>Have a Specific Question?</h3>
             <p>Our senior digital growth strategist is available directly on WhatsApp for immediate guidance.</p>
             <a href="https://wa.me/918825468608?text=Hello%20Acurvion,%20I%20have%20a%20question%20about%20your%20digital%20marketing%20services."
               class="home-btn home-btn-whatsapp" target="_blank" rel="noopener">
@@ -1491,7 +1504,7 @@
 
         <!-- Col 1: Brand & Tagline -->
         <div class="home-footer-brand">
-          <h4>ACURVION MARKETING</h4>
+          <h2 class="home-footer-title">ACURVION MARKETING</h2>
           <div class="home-footer-tagline">We Turn Attention Into Growth.</div>
           <p class="home-footer-desc">Helping businesses build stronger brands, connect with their audience, and grow through strategic digital marketing solutions.</p>
           <div class="home-footer-socials">
@@ -1529,7 +1542,7 @@
 
         <!-- Col 2: Our Services -->
         <div class="home-footer-col">
-          <h5>Our Services</h5>
+          <h3>Our Services</h3>
           <ul class="home-footer-links">
             <li><a href="services/social-media-marketing.html">Social Media Management</a></li>
             <li><a href="services/lead-generation.html">Lead Generation</a></li>
@@ -1545,7 +1558,7 @@
 
         <!-- Col 3: Quick Links -->
         <div class="home-footer-col">
-          <h5>Quick Links</h5>
+          <h3>Quick Links</h3>
           <ul class="home-footer-links">
             <li><a href="#home">Home</a></li>
             <li><a href="#about">About Us</a></li>
@@ -1558,7 +1571,7 @@
 
         <!-- Col 4: Contact -->
         <div class="home-footer-col">
-          <h5>Contact</h5>
+          <h3>Contact</h3>
           <div class="home-footer-contact-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
@@ -1632,28 +1645,28 @@
           <p id="modalLead">Speak directly with our senior growth strategist. No high-pressure sales — just actionable insights to scale your digital presence.</p>
         </div>
 
-        <form id="consultForm" class="modal-form" novalidate>
+        <form id="consultForm" class="modal-form" novalidate toolname="book_consultation" tooldescription="Submit a free digital marketing consultation request to Acurvion Marketing.">
           <div class="form-row">
             <div class="form-group">
               <label for="consultName">Full Name *</label>
-              <input type="text" id="consultName" class="form-control" placeholder="e.g. Ramesh Kumar" required>
+              <input type="text" id="consultName" name="fullName" class="form-control" placeholder="e.g. Ramesh Kumar" required>
               <span class="form-error-msg" id="nameError">Please enter your full name</span>
             </div>
             <div class="form-group">
               <label for="consultCompany">Business / Company Name</label>
-              <input type="text" id="consultCompany" class="form-control" placeholder="e.g. Apex Enterprises">
+              <input type="text" id="consultCompany" name="company" class="form-control" placeholder="e.g. Apex Enterprises">
             </div>
           </div>
 
           <div class="form-row">
             <div class="form-group">
               <label for="consultEmail">Business Email Address *</label>
-              <input type="email" id="consultEmail" class="form-control" placeholder="e.g. ramesh@apex.com" required>
+              <input type="email" id="consultEmail" name="email" class="form-control" placeholder="e.g. ramesh@apex.com" required>
               <span class="form-error-msg" id="emailError">Please enter a valid business email</span>
             </div>
             <div class="form-group">
               <label for="consultPhone">Phone / WhatsApp Number *</label>
-              <input type="tel" id="consultPhone" class="form-control" placeholder="e.g. +91 88254 68608" required>
+              <input type="tel" id="consultPhone" name="phone" class="form-control" placeholder="e.g. +91 88254 68608" required>
               <span class="form-error-msg" id="phoneError">Please enter a valid phone number (min 7 digits)</span>
             </div>
           </div>
@@ -1661,11 +1674,11 @@
           <div class="form-row">
             <div class="form-group">
               <label for="consultWebsite">Website URL (optional)</label>
-              <input type="url" id="consultWebsite" class="form-control" placeholder="e.g. https://apex.com">
+              <input type="url" id="consultWebsite" name="website" class="form-control" placeholder="e.g. https://apex.com">
             </div>
             <div class="form-group">
               <label for="modalService">Required Service *</label>
-              <select id="modalService" class="form-control" required>
+              <select id="modalService" name="service" class="form-control" required>
                 <option value="Social Media Management" selected>01. Social Media Management</option>
                 <option value="Lead Generation">02. Lead Generation</option>
                 <option value="Creative Content Creation">03. Creative Content Creation</option>
@@ -1682,7 +1695,7 @@
 
           <div class="form-group">
             <label for="consultBudget">Monthly Marketing Budget *</label>
-            <select id="consultBudget" class="form-control" required>
+            <select id="consultBudget" name="budget" class="form-control" required>
               <option value="₹25,000 - ₹50,000 / month">₹25,000 – ₹50,000 / month</option>
               <option value="₹50,000 - ₹1,00,000 / month" selected>₹50,000 – ₹1,00,000 / month</option>
               <option value="₹1,00,000+ / month">₹1,00,000+ / month</option>
@@ -1692,12 +1705,12 @@
 
           <div class="form-group">
             <label for="consultNotes">Tell Us About Your Project &amp; Growth Goals</label>
-            <textarea id="consultNotes" class="form-control"
+            <textarea id="consultNotes" name="notes" class="form-control"
               placeholder="What is your primary goal? (e.g., attract quality leads, strengthen digital presence, build personal brand, automate business workflows)"></textarea>
           </div>
 
           <div class="form-group form-group-checkbox">
-            <input type="checkbox" id="consultConsent" required checked>
+            <input type="checkbox" id="consultConsent" name="consent" required checked>
             <label for="consultConsent" class="form-checkbox-label">
               I consent to Acurvion Marketing contacting me regarding this inquiry. We respect your privacy and never sell or spam client data.
             </label>
@@ -1718,7 +1731,7 @@
   </div>
 
   <!-- Interactive JavaScript Engine -->
-  <script src="app.js"></script>
+  <script src="app.js?v=4.0" defer></script>
 </body>
 
 </html>

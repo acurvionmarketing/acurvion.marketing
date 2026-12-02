@@ -1,30 +1,22 @@
-/**
- * ACURVION MARKETING — CLIENT-SIDE INTERACTIVE ENGINE
- * Official Brand: Acurvion Marketing
- * Tagline: We Turn Attention Into Growth.
- * Email: acurvion.marketing@gmail.com
- * Phone / WhatsApp: +91 88254 68608
- * Address: Avadi, Chennai, Tamil Nadu 600055, India
- */
-
 if (typeof document !== 'undefined') {
   document.addEventListener('DOMContentLoaded', () => {
-    initHeader();
     initMobileNav();
-    initScrollSpy();
     initServiceTabs();
     initPortfolioTabs();
     initFaqAccordion();
     initModals();
-    initFeatureCards();
-    initAboutAnimations();
-    initScrollTop();
-    initSmoothScroll();
-    initEventTracking();
+    const deferInit = () => {
+      initHeader();
+      initScrollSpy();
+      initFeatureCards();
+      initAboutAnimations();
+      initScrollTop();
+      initSmoothScroll();
+      initEventTracking();
+    };
+    setTimeout(deferInit, 3500);
   });
 }
-
-// Fallback in case a Node.js serverless runtime attempts to execute this file
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = (req, res) => {
     if (res && typeof res.writeHead === 'function') {
@@ -33,15 +25,10 @@ if (typeof module !== 'undefined' && module.exports) {
     }
   };
 }
-
-/* ==========================================================================
-   1. STICKY HEADER, SCROLL PROGRESS & ACTIVE STATES
-   ========================================================================== */
 function initHeader() {
   const header = document.getElementById('siteHeader');
   const progressBar = document.getElementById('scrollProgressBar');
   if (!header) return;
-
   const handleScroll = () => {
     const scrollY = window.scrollY;
     if (scrollY > 20) {
@@ -49,27 +36,23 @@ function initHeader() {
     } else {
       header.classList.remove('home-scrolled');
     }
-
     if (progressBar) {
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? (scrollY / docHeight) * 100 : 0;
-      progressBar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+      if (scrollY === 0) {
+        progressBar.style.width = '0%';
+      } else {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? (scrollY / docHeight) * 100 : 0;
+        progressBar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+      }
     }
   };
-
   window.addEventListener('scroll', handleScroll, { passive: true });
-  handleScroll();
 }
-
-/* ==========================================================================
-   2. MOBILE NAVIGATION DRAWER, BACKDROP & MORPHING HAMBURGER
-   ========================================================================== */
 function initMobileNav() {
   const toggleBtn = document.getElementById('homeNavToggle');
   const nav = document.getElementById('homeNav');
   const backdrop = document.getElementById('homeNavBackdrop');
   if (!toggleBtn || !nav) return;
-
   const closeMobileNav = () => {
     nav.classList.remove('open');
     toggleBtn.classList.remove('open');
@@ -77,7 +60,6 @@ function initMobileNav() {
     if (backdrop) backdrop.classList.remove('open');
     document.body.style.overflow = '';
   };
-
   const openMobileNav = () => {
     nav.classList.add('open');
     toggleBtn.classList.add('open');
@@ -85,7 +67,6 @@ function initMobileNav() {
     if (backdrop) backdrop.classList.add('open');
     document.body.style.overflow = 'hidden';
   };
-
   toggleBtn.addEventListener('click', () => {
     const isOpen = nav.classList.contains('open');
     if (isOpen) {
@@ -94,12 +75,9 @@ function initMobileNav() {
       openMobileNav();
     }
   });
-
   if (backdrop) {
     backdrop.addEventListener('click', closeMobileNav);
   }
-
-  // Mobile dropdown toggle
   const dropdownToggles = document.querySelectorAll('.home-dd-toggle');
   dropdownToggles.forEach(btn => {
     btn.addEventListener('click', (e) => {
@@ -113,8 +91,6 @@ function initMobileNav() {
       }
     });
   });
-
-  // Close nav when clicking a regular navigation link or mobile CTA
   nav.querySelectorAll('a:not(.home-dd-toggle), button[data-consult-trigger]').forEach(link => {
     link.addEventListener('click', () => {
       if (window.innerWidth <= 992) {
@@ -122,30 +98,22 @@ function initMobileNav() {
       }
     });
   });
-
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && nav.classList.contains('open')) {
       closeMobileNav();
     }
   });
 }
-
-/* ==========================================================================
-   3. SCROLLSPY (Highlighting active section link in header)
-   ========================================================================== */
 function initScrollSpy() {
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.home-nav .home-nav-link:not(.home-dd-toggle)');
   if (!sections.length || !navLinks.length) return;
-
   const onScroll = () => {
     const scrollPosition = window.scrollY + 140;
-
     sections.forEach(section => {
       const top = section.offsetTop;
       const height = section.offsetHeight;
       const id = section.getAttribute('id');
-
       if (scrollPosition >= top && scrollPosition < top + height) {
         navLinks.forEach(link => {
           if (link.getAttribute('href') === `#${id}`) {
@@ -157,25 +125,17 @@ function initScrollSpy() {
       }
     });
   };
-
   window.addEventListener('scroll', onScroll, { passive: true });
 }
-
-/* ==========================================================================
-   4. SERVICES CATEGORY TABS & SMOOTH FILTERING
-   ========================================================================== */
 function initServiceTabs() {
   const tabs = document.querySelectorAll('.home-service-tab');
   const cards = document.querySelectorAll('.home-service-card');
   if (!tabs.length || !cards.length) return;
-
   tabs.forEach(tab => {
     tab.addEventListener('click', () => {
       tabs.forEach(t => t.classList.remove('active'));
       tab.classList.add('active');
-
       const filter = tab.getAttribute('data-filter') || 'all';
-
       cards.forEach(card => {
         const category = card.getAttribute('data-category');
         if (filter === 'all' || category === filter) {
@@ -188,22 +148,15 @@ function initServiceTabs() {
     });
   });
 }
-
-/* ==========================================================================
-   5. PORTFOLIO & DEMONSTRATION PROJECTS CATEGORY TABS
-   ========================================================================== */
 function initPortfolioTabs() {
   const tabs = document.querySelectorAll('.home-portfolio-tab');
   const cards = document.querySelectorAll('.home-portfolio-card');
   if (!tabs.length || !cards.length) return;
-
   tabs.forEach(tab => {
     tab.addEventListener('click', () => {
       tabs.forEach(t => t.classList.remove('active'));
       tab.classList.add('active');
-
       const filter = tab.getAttribute('data-portfolio-filter') || 'all';
-
       cards.forEach(card => {
         const category = card.getAttribute('data-category');
         if (filter === 'all' || category === filter) {
@@ -216,23 +169,15 @@ function initPortfolioTabs() {
     });
   });
 }
-
-/* ==========================================================================
-   6. FAQ ACCORDION WITH FILTER PILLS & SMOOTH HEIGHT
-   ========================================================================== */
 function initFaqAccordion() {
   const faqItems = document.querySelectorAll('.home-faq-item');
   const pills = document.querySelectorAll('.home-faq-pill');
-
   faqItems.forEach(item => {
     const question = item.querySelector('.home-faq-question');
     const answer = item.querySelector('.home-faq-answer');
-
     if (question && answer) {
       question.addEventListener('click', () => {
         const isOpen = item.classList.contains('open');
-
-        // Close other items
         faqItems.forEach(other => {
           if (other !== item) {
             other.classList.remove('open');
@@ -242,8 +187,6 @@ function initFaqAccordion() {
             if (otherAns) otherAns.style.maxHeight = null;
           }
         });
-
-        // Toggle current
         if (isOpen) {
           item.classList.remove('open');
           question.setAttribute('aria-expanded', 'false');
@@ -256,16 +199,12 @@ function initFaqAccordion() {
       });
     }
   });
-
-  // Category Filtering for FAQs
   if (pills.length) {
     pills.forEach(pill => {
       pill.addEventListener('click', () => {
         pills.forEach(p => p.classList.remove('active'));
         pill.classList.add('active');
-
         const cat = pill.getAttribute('data-faq-cat') || 'all';
-
         faqItems.forEach(item => {
           const itemCat = item.getAttribute('data-category');
           if (cat === 'all' || itemCat === cat) {
@@ -284,10 +223,6 @@ function initFaqAccordion() {
     });
   }
 }
-
-/* ==========================================================================
-   7. CONSULTATION & AUDIT MODAL WITH HUBSPOT CRM & VALIDATION
-   ========================================================================== */
 function initModals() {
   const modal = document.getElementById('consultModal');
   const triggers = document.querySelectorAll('[data-consult-trigger], [data-audit-trigger]');
@@ -299,22 +234,16 @@ function initModals() {
   const modalTitle = document.getElementById('modalTitle');
   const modalEyebrow = document.getElementById('modalEyebrow');
   const modalLead = document.getElementById('modalLead');
-
   if (!modal) return;
-
   let currentInquiryType = 'Growth Consultation';
-
   const openModal = (preselectedService = '', inquiryMode = 'consultation') => {
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
-
-    // Reset views: show form, hide success
     if (formContainer) formContainer.style.display = 'block';
     if (successContainer) {
       successContainer.style.display = 'none';
       successContainer.innerHTML = '';
     }
-
     if (inquiryMode === 'audit') {
       currentInquiryType = 'Free Website & SEO Audit';
       if (modalTitle) modalTitle.innerText = 'Request Your Free Website & Growth Audit';
@@ -326,21 +255,16 @@ function initModals() {
       if (modalEyebrow) modalEyebrow.innerText = 'FREE 30-MIN STRATEGY CALL';
       if (modalLead) modalLead.innerText = 'Speak directly with our senior growth strategist. No high-pressure sales — just actionable insights to scale your digital presence.';
     }
-
     if (serviceSelect && preselectedService) {
       serviceSelect.value = preselectedService;
     }
-
-    // Set focus to first input
     const firstInput = document.getElementById('consultName');
     if (firstInput) setTimeout(() => firstInput.focus(), 100);
   };
-
   const closeModal = () => {
     modal.classList.remove('open');
     document.body.style.overflow = '';
   };
-
   triggers.forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
@@ -349,24 +273,18 @@ function initModals() {
       openModal(s, isAudit ? 'audit' : 'consultation');
     });
   });
-
   if (closeBtn) closeBtn.addEventListener('click', closeModal);
-
   modal.addEventListener('click', (e) => {
     if (e.target === modal) closeModal();
   });
-
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && modal.classList.contains('open')) {
       closeModal();
     }
   });
-
-  // Handle Form Submission & Validation with HubSpot Backend Sync
   if (form) {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-
       const nameEl = document.getElementById('consultName');
       const companyEl = document.getElementById('consultCompany');
       const emailEl = document.getElementById('consultEmail');
@@ -377,7 +295,6 @@ function initModals() {
       const notesEl = document.getElementById('consultNotes');
       const consentEl = document.getElementById('consultConsent');
       const submitBtn = document.getElementById('consultSubmitBtn');
-
       const name = nameEl ? nameEl.value.trim() : '';
       const company = companyEl ? companyEl.value.trim() : '';
       const email = emailEl ? emailEl.value.trim() : '';
@@ -387,51 +304,39 @@ function initModals() {
       const budget = budgetEl ? budgetEl.value : '';
       const notes = notesEl ? notesEl.value.trim() : '';
       const consent = consentEl ? consentEl.checked : false;
-
-      // Inline validation
       let hasError = false;
-
       const clearErrors = () => {
         document.querySelectorAll('.form-group').forEach(g => g.classList.remove('has-error'));
       };
       clearErrors();
-
       if (!name) {
         if (nameEl) nameEl.closest('.form-group').classList.add('has-error');
         hasError = true;
       }
-
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!email || !emailRegex.test(email)) {
         if (emailEl) emailEl.closest('.form-group').classList.add('has-error');
         hasError = true;
       }
-
       const cleanPhone = phone.replace(/[^0-9+]/g, '');
       if (!cleanPhone || cleanPhone.length < 7) {
         if (phoneEl) phoneEl.closest('.form-group').classList.add('has-error');
         hasError = true;
       }
-
       if (!service) {
         if (serviceEl) serviceEl.closest('.form-group').classList.add('has-error');
         hasError = true;
       }
-
       if (!consent) {
         if (consentEl) consentEl.closest('.form-group').classList.add('has-error');
         hasError = true;
       }
-
       if (hasError) return;
-
-      // Button loading state
       const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.innerHTML = `<span>Submitting Inquiry...</span>`;
       }
-
       const leadPayload = {
         fullName: name,
         businessName: company,
@@ -445,26 +350,20 @@ function initModals() {
         inquiryType: currentInquiryType,
         sourceUrl: window.location.href
       };
-
       try {
         const response = await fetch('/api/submit-lead', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(leadPayload)
         });
-
         const result = await response.json();
-
         if (response.ok && result.success) {
-          // Track Conversion Event
           trackConversionEvent('contact_form_submission', {
             service: service,
             budget: budget,
             inquiry_type: currentInquiryType,
             ref_id: result.refId
           });
-
-          // Show authentic success view
           if (formContainer) formContainer.style.display = 'none';
           if (successContainer) {
             successContainer.style.display = 'block';
@@ -489,20 +388,15 @@ function initModals() {
                 </div>
               </div>
             `;
-
             const doneBtn = document.getElementById('modalDoneBtn');
             if (doneBtn) doneBtn.addEventListener('click', closeModal);
           }
-
           form.reset();
         } else {
           throw new Error(result.error || 'Server rejected submission');
         }
-
       } catch (err) {
         console.error('Lead submission network error:', err);
-
-        // Fail-safe WhatsApp direct routing so lead is NEVER lost
         const fallbackRef = 'ACV-DIRECT-' + Math.floor(100000 + Math.random() * 900000);
         const fallbackWaText = encodeURIComponent(
           `*New Website ${currentInquiryType} — Ref: ${fallbackRef}*\n\n` +
@@ -516,7 +410,6 @@ function initModals() {
           `• Requirements: ${notes || 'Immediate consultation requested'}`
         );
         const fallbackWaUrl = `https://wa.me/918825468608?text=${fallbackWaText}`;
-
         if (formContainer) formContainer.style.display = 'none';
         if (successContainer) {
           successContainer.style.display = 'block';
@@ -538,7 +431,6 @@ function initModals() {
               </div>
             </div>
           `;
-
           const retryBtn = document.getElementById('modalRetryBtn');
           if (retryBtn) {
             retryBtn.addEventListener('click', () => {
@@ -556,15 +448,9 @@ function initModals() {
     });
   }
 }
-
-/* ==========================================================================
-   8. FEATURE CARDS & CREDIBLE FRAMEWORK OBSERVER
-   (Replaces fabricated statistics with elegant, smooth entrance transitions)
-   ========================================================================== */
 function initFeatureCards() {
   const cards = document.querySelectorAll('.home-metric-box, .home-pillar-box, .home-strategy-feature-item');
   if (!cards.length || !('IntersectionObserver' in window)) return;
-
   const observer = new IntersectionObserver((entries, obs) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -573,27 +459,18 @@ function initFeatureCards() {
       }
     });
   }, { threshold: 0.2 });
-
   cards.forEach(card => observer.observe(card));
 }
-
-/* ==========================================================================
-   8b. ABOUT SECTION SCROLL ANIMATIONS
-   Minimal fade-up entrance for narrative text, mission/vision cards and value cards
-   ========================================================================== */
 function initAboutAnimations() {
   if (!('IntersectionObserver' in window)) {
-    // Fallback: show all immediately
     document.querySelectorAll('.home-about-narrative, .home-mv-card, .home-value-card')
       .forEach(el => el.classList.add('in-view'));
     return;
   }
-
   const targets = document.querySelectorAll(
     '.home-about-narrative, .home-mv-card, .home-value-card, .home-about-feat-card'
   );
   if (!targets.length) return;
-
   const observer = new IntersectionObserver((entries, obs) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -602,17 +479,11 @@ function initAboutAnimations() {
       }
     });
   }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-
   targets.forEach(el => observer.observe(el));
 }
-
-/* ==========================================================================
-   9. SCROLL TO TOP FLOATING BUTTON
-   ========================================================================== */
 function initScrollTop() {
   const btn = document.getElementById('scrollTopBtn');
   if (!btn) return;
-
   const handleScroll = () => {
     if (window.scrollY > 400) {
       btn.classList.add('visible');
@@ -620,27 +491,19 @@ function initScrollTop() {
       btn.classList.remove('visible');
     }
   };
-
   btn.addEventListener('click', () => {
     window.scrollTo({
       top: 0,
       behavior: 'smooth'
     });
   });
-
   window.addEventListener('scroll', handleScroll, { passive: true });
-  handleScroll();
 }
-
-/* ==========================================================================
-   10. SMOOTH SCROLLING FOR INTERNAL ANCHORS
-   ========================================================================== */
 function initSmoothScroll() {
   document.querySelectorAll('a[href^="#"]:not([href="#"])').forEach(anchor => {
     anchor.addEventListener('click', function(e) {
       const targetId = this.getAttribute('href');
       if (targetId === '#' || (targetId === '#contact' && this.hasAttribute('data-consult-trigger'))) return;
-
       const targetEl = document.querySelector(targetId);
       if (targetEl) {
         e.preventDefault();
@@ -652,26 +515,17 @@ function initSmoothScroll() {
     });
   });
 }
-
-/* ==========================================================================
-   11. CONVERSION EVENT TRACKING (GTM, GA4, Meta Pixel)
-   ========================================================================== */
 function trackConversionEvent(eventName, eventData = {}) {
   try {
-    // 1. Google Tag Manager DataLayer
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({
       event: eventName,
       ...eventData,
       timestamp: new Date().toISOString()
     });
-
-    // 2. Google Analytics 4 gtag support if configured
     if (typeof window.gtag === 'function') {
       window.gtag('event', eventName, eventData);
     }
-
-    // 3. Meta Pixel fbq support if configured
     if (typeof window.fbq === 'function') {
       if (eventName === 'contact_form_submission') {
         window.fbq('track', 'Lead', eventData);
@@ -681,16 +535,12 @@ function trackConversionEvent(eventName, eventData = {}) {
         window.fbq('trackCustom', eventName, eventData);
       }
     }
-
-    // Diagnostic console trace (helpful during verification)
     console.log(`[Acurvion Tracking] Event: ${eventName}`, eventData);
   } catch (err) {
     console.warn('Tracking dispatch notice:', err);
   }
 }
-
 function initEventTracking() {
-  // WhatsApp Clicks
   document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
     link.addEventListener('click', () => {
       trackConversionEvent('whatsapp_click', {
@@ -699,8 +549,6 @@ function initEventTracking() {
       });
     });
   });
-
-  // Phone Call Clicks
   document.querySelectorAll('a[href^="tel:"]').forEach(link => {
     link.addEventListener('click', () => {
       trackConversionEvent('phone_call_click', {
@@ -708,8 +556,6 @@ function initEventTracking() {
       });
     });
   });
-
-  // Email Clicks
   document.querySelectorAll('a[href^="mailto:"]').forEach(link => {
     link.addEventListener('click', () => {
       trackConversionEvent('email_click', {
@@ -717,8 +563,6 @@ function initEventTracking() {
       });
     });
   });
-
-  // Consultation Trigger Clicks
   document.querySelectorAll('[data-consult-trigger]').forEach(btn => {
     btn.addEventListener('click', () => {
       trackConversionEvent('consultation_booking_click', {
@@ -726,8 +570,6 @@ function initEventTracking() {
       });
     });
   });
-
-  // Website Audit Trigger Clicks
   document.querySelectorAll('[data-audit-trigger]').forEach(btn => {
     btn.addEventListener('click', () => {
       trackConversionEvent('website_audit_click', {
@@ -735,8 +577,6 @@ function initEventTracking() {
       });
     });
   });
-
-  // Track service page visit if on dedicated service page
   if (window.location.pathname.includes('/services/')) {
     trackConversionEvent('service_page_view', {
       page_path: window.location.pathname,

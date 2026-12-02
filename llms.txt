@@ -1,0 +1,18 @@
+# Acurvion Marketing
+
+> Acurvion Marketing is a digital marketing agency in Chennai (Avadi), India. We help businesses build powerful digital identities, attract the right audience, generate quality leads, and accelerate growth.
+
+- Website: https://acurvionmarketing.vercel.app/
+- Email: acurvion.marketing@gmail.com
+- Phone / WhatsApp: +91 88254 68608
+
+## Services
+- [Social Media Management](https://acurvionmarketing.vercel.app/services/social-media-marketing.html): Strategy, content calendars, reels, and community growth.
+- [Lead Generation](https://acurvionmarketing.vercel.app/services/lead-generation.html): High-intent conversion funnels and multi-channel acquisition.
+- [Creative Content Creation](https://acurvionmarketing.vercel.app/services/content-creation.html): Brand storytelling, copywriting, and visual production.
+- [Paid Advertising (PPC)](https://acurvionmarketing.vercel.app/services/ppc-advertising.html): Meta Ads and Google Ads campaign management.
+- [Search Engine Optimization (SEO)](https://acurvionmarketing.vercel.app/services/seo-services.html): Technical SEO, local SEO, and organic ranking growth.
+- [Website Development](https://acurvionmarketing.vercel.app/services/website-development.html): Fast, conversion-focused websites and landing pages.
+- [Personal Branding](https://acurvionmarketing.vercel.app/services/personal-branding.html): Executive authority building on LinkedIn and social channels.
+- [Branding & Brand Identity](https://acurvionmarketing.vercel.app/services/branding-services.html): Logo systems, visual identity, and messaging.
+- [AI Automation & AI Agents](https://acurvionmarketing.vercel.app/services/ai-automation.html): Automated workflows, chatbots, and lead qualification agents.
